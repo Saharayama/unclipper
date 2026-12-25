@@ -2,15 +2,13 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "type": "go",
-            "label": "Dafault build",
-            "command": "build",
+            "type": "process",
+            "label": "Default build",
+            "command": "go",
             "args": [
-                "-o",
-                "unclipper.exe",
-                "-ldflags",
-                "-s -w -H windowsgui",
-                "-trimpath"
+                "run",
+                "./scripts/release",
+                "build"
             ],
             "problemMatcher": [
                 "$go"
@@ -29,11 +27,12 @@
             }
         },
         {
-            "type": "shell",
+            "type": "process",
             "label": "Release",
-            "command": "C:\\Program Files\\Git\\bin\\bash.exe",
+            "command": "go",
             "args": [
-                "./scripts/release.sh"
+                "run",
+                "./scripts/release"
             ],
             "problemMatcher": [],
             "group": {
