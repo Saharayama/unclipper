@@ -28,6 +28,10 @@
     - `\\192.168.1.10\public`
 - Git Bashなどで使われるMSYS2形式のパスも開きます。ただし`/c/...`や`/d/...`などのドライブレター形式に限られます。`/usr/...`のような仮想ルート形式には対応していません。
     - `/d/Projects/sample.txt`
+- 環境変数やチルダ（`~`）を使ったパスも開きます。
+    - `%USERPROFILE%\Documents\sample.txt`
+    - `${APPDATA}\sample`
+    - `~/Downloads/sample.txt`
 - 先頭に`- `があっても開きます。これはMarkdownのリストでパスをメモしている場合に役立ちます。ネストされていても開きます。
     - `- "C:\Users\sample\Music\sample.wav"`
     - `    - C:\Users\sample\Music\sample.flac`
