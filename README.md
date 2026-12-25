@@ -44,7 +44,7 @@
 リポジトリのルートで次のコマンドを実行するか、VS Codeの既定のビルドタスクを実行します。GoとGitが必要です。
 
 ```powershell
-go run ./scripts/release build
+go run ./scripts/build
 ```
 
 作業中のソースからプロジェクト直下に`unclipper.exe`を作成します。
@@ -53,7 +53,7 @@ go run ./scripts/release build
 リリースタグ（`vX.Y.Z`）が付いたコミットをチェックアウトし、リポジトリのルートで次のコマンドを実行します。VS Codeの`Release`タスクも同じコマンドを実行します。Go、Git、`tar`が必要です。
 
 ```powershell
-go run ./scripts/release
+go run ./scripts/build release
 ```
 
 現在のコミットにリリースタグがない場合は処理を中止します。タグがある場合は、そのコミットのソースからWindows版をビルドし、同じコミットのREADMEとライセンスを含むZIPを`dist`に作成します。

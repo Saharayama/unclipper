@@ -7,8 +7,7 @@
             "command": "go",
             "args": [
                 "run",
-                "./scripts/release",
-                "build"
+                "./scripts/build"
             ],
             "problemMatcher": [
                 "$go"
@@ -32,7 +31,8 @@
             "command": "go",
             "args": [
                 "run",
-                "./scripts/release"
+                "./scripts/build",
+                "release"
             ],
             "problemMatcher": [],
             "group": {

@@ -101,11 +101,11 @@ func main() {
 	var err error
 	switch {
 	case len(os.Args) == 1:
-		err = release()
-	case len(os.Args) == 2 && os.Args[1] == "build":
 		err = buildLocal()
+	case len(os.Args) == 2 && os.Args[1] == "release":
+		err = release()
 	default:
-		log.Fatal("usage: go run ./scripts/release [build]")
+		log.Fatal("usage: go run ./scripts/build [release]")
 	}
 	if err != nil {
 		log.Fatal(err)
