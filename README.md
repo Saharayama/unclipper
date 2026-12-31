@@ -57,6 +57,7 @@ go run ./scripts/build release
 ```
 
 現在のコミットにリリースタグがない場合は処理を中止します。タグがある場合は、そのコミットのソースからWindows版をビルドし、同じコミットのREADMEとライセンスを含むZIPを`dist`に作成します。
+ビルドに使用したGoの`GOROOT`にある`LICENSE`を、ZIPの直下に`GO-LICENSE.txt`として同梱します。
 
 ## ライセンス
 このプログラムはMITライセンスの下で公開されています。

@@ -24,6 +24,13 @@ func run(cmd *exec.Cmd) error {
 	return cmd.Run()
 }
 
+func goCommand(dir string, args ...string) *exec.Cmd {
+	cmd := exec.Command("go", args...)
+	cmd.Dir = dir
+	cmd.Env = append(os.Environ(), "GOWORK=off", "GOOS=windows", "GOARCH="+runtime.GOARCH, "CGO_ENABLED=0")
+	return cmd
+}
+
 func build(dir, description string) error {
 	resource, err := versionResource(description, runtime.GOARCH)
 	if err != nil {
@@ -43,11 +50,23 @@ func build(dir, description string) error {
 		return err
 	}
 	// 同じタグのソースから同じexeを作れるよう、GoのGit情報の埋め込みを無効にする。
-	cmd := exec.Command("go", "build", "-mod=readonly", "-buildvcs=false", "-trimpath",
+	cmd := goCommand(dir, "build", "-mod=readonly", "-buildvcs=false", "-trimpath",
 		"-ldflags", "-s -w -H windowsgui", "-o", "unclipper.exe", ".")
-	cmd.Dir = dir
-	cmd.Env = append(os.Environ(), "GOWORK=off", "GOOS=windows", "GOARCH="+runtime.GOARCH, "CGO_ENABLED=0")
 	return run(cmd)
+}
+
+func copyGoLicense(dir string) error {
+	cmd := goCommand(dir, "env", "GOROOT")
+	cmd.Stderr = os.Stderr
+	root, err := cmd.Output()
+	if err != nil {
+		return err
+	}
+	license, err := os.ReadFile(filepath.Join(strings.TrimSpace(string(root)), "LICENSE"))
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(dir, "GO-LICENSE.txt"), license, 0644)
 }
 
 func buildLocal() error {
@@ -82,11 +101,15 @@ func release() error {
 	if err := build(dir, tag); err != nil {
 		return err
 	}
+	if err := copyGoLicense(dir); err != nil {
+		return fmt.Errorf("copy Go license: %w", err)
+	}
 
 	zip := filepath.Join(dir, "release.zip")
 	exe := filepath.Join(dir, "unclipper.exe")
+	goLicense := filepath.Join(dir, "GO-LICENSE.txt")
 	if err := run(exec.Command("git", "archive", "--format=zip", "--output="+zip, "--add-file="+exe,
-		"HEAD", "README.md", "LICENSE", "third-party-licenses/")); err != nil {
+		"--add-file="+goLicense, "HEAD", "README.md", "LICENSE", "third-party-licenses/")); err != nil {
 		return err
 	}
 	output := filepath.Join("dist", "Unclipper_"+tag+".zip")
